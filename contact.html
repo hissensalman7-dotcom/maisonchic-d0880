@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - MaisonChic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Maison<span>Chic</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="display:flex; align-items:center; gap:15px;">
+          <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count">0</span>
+          </div>
+          <div class="menu-toggle" id="menu-toggle">☰</div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="container" style="max-width:700px;">
+      <h1 class="section-title">Contactez-nous</h1>
+      <p class="section-subtitle">Une question ? Une commande spéciale ? Nous sommes là pour vous aider.</p>
+      
+      <div style="background:white; padding:35px; border-radius:16px;">
+        <form id="contact-form">
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required>
+          </div>
+          <div class="form-group">
+            <label>Sujet</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Envoyer le message</button>
+        </form>
+
+        <div style="margin-top:30px; text-align:center; color:#555;">
+          <p><strong>Email :</strong> hello@maisonchic.fr</p>
+          <p><strong>Téléphone / WhatsApp :</strong> +33 6 12 34 56 78</p>
+          <p style="margin-top:15px;">Réponse sous 24h.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="copyright">© 2026 MaisonChic</div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Votre panier</h2>
+      <span style="cursor:pointer; font-size:1.5rem;" onclick="toggleCart()">×</span>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">0 €</span>
+      </div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Commander</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Message envoyé ! Nous vous répondrons rapidement.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
