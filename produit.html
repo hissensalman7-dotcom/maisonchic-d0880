@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produit - MaisonChic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Maison<span>Chic</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="display:flex; align-items:center; gap:15px;">
+          <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count">0</span>
+          </div>
+          <div class="menu-toggle" id="menu-toggle">☰</div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="container" id="product-container">
+      <!-- Loaded by JS -->
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="copyright">
+        © 2026 MaisonChic. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Votre panier</h2>
+      <span style="cursor:pointer; font-size:1.5rem;" onclick="toggleCart()">×</span>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">0 €</span>
+      </div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Commander</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const product = products.find(p => p.id === id);
+
+      const container = document.getElementById('product-container');
+      if (!product) {
+        container.innerHTML = '<p style="text-align:center;">Produit non trouvé. <a href="catalogue.html">Retour au catalogue</a></p>';
+        return;
+      }
+
+      document.title = product.name + ' - MaisonChic';
+
+      container.innerHTML = `
+        <div class="product-detail">
+          <div>
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+          <div>
+            <p style="color:var(--secondary); font-weight:600; margin-bottom:10px;">${product.category}</p>
+            <h1 style="font-size:2.2rem; margin-bottom:15px;">${product.name}</h1>
+            <div class="price" style="font-size:2rem;">${product.price} €</div>
+            <p style="margin:20px 0; color:#555;">${product.description}</p>
+            
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">-</button>
+              <input type="number" id="qty" value="1" min="1" readonly>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%; font-size:1.1rem;" onclick="addProduct()">Ajouter au panier</button>
+            
+            <div style="margin-top:25px; padding:15px; background:#f8f9fa; border-radius:10px;">
+              <p><strong>✓ Livraison offerte</strong> dès 60 €</p>
+              <p><strong>✓ Retours</strong> sous 30 jours</p>
+              <p><strong>✓ Paiement sécurisé</strong></p>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    function changeQty(delta) {
+      const input = document.getElementById('qty');
+      let val = parseInt(input.value) + delta;
+      if (val < 1) val = 1;
+      input.value = val;
+    }
+
+    function addProduct() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const qty = parseInt(document.getElementById('qty').value);
+      addToCart(id, qty);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue - MaisonChic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Maison<span>Chic</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="display:flex; align-items:center; gap:15px;">
+          <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count">0</span>
+          </div>
+          <div class="menu-toggle" id="menu-toggle">☰</div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding-top:40px;">
+    <div class="container">
+      <h1 class="section-title">Notre catalogue</h1>
+      <p class="section-subtitle">Tous nos produits de décoration aux couleurs dynamiques</p>
+      
+      <div style="text-align:center; margin-bottom:30px;">
+        <button class="btn btn-secondary" style="margin:5px; color:var(--dark); border-color:#ddd;" onclick="renderProducts('all-products')">Tous</button>
+        <button class="btn btn-secondary" style="margin:5px; color:var(--dark); border-color:#ddd;" onclick="renderProducts('all-products', 'Vases')">Vases</button>
+        <button class="btn btn-secondary" style="margin:5px; color:var(--dark); border-color:#ddd;" onclick="renderProducts('all-products', 'Textiles')">Textiles</button>
+        <button class="btn btn-secondary" style="margin:5px; color:var(--dark); border-color:#ddd;" onclick="renderProducts('all-products', 'Éclairage')">Éclairage</button>
+        <button class="btn btn-secondary" style="margin:5px; color:var(--dark); border-color:#ddd;" onclick="renderProducts('all-products', 'Art Mural')">Art Mural</button>
+      </div>
+
+      <div class="products-grid" id="all-products"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="copyright">
+        © 2026 MaisonChic. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Votre panier</h2>
+      <span style="cursor:pointer; font-size:1.5rem;" onclick="toggleCart()">×</span>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">0 €</span>
+      </div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Commander</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('all-products');
+    });
+  </script>
+</body>
+</html>
